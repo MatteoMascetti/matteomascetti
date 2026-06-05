@@ -13,3 +13,61 @@ insert in challenge.php
 
 <img width="1401" height="447" alt="immagine" src="https://github.com/user-attachments/assets/e18a04e6-ba70-439d-882c-bc5bb1966206" />
 
+use group_concat() to get records instead of only one
+
+<img width="1221" height="779" alt="immagine" src="https://github.com/user-attachments/assets/78a13243-bb36-4ca8-b64f-fd49820d16a9" />
+
+all databases
+
+<img width="1226" height="655" alt="immagine" src="https://github.com/user-attachments/assets/9162c33f-bde7-4582-82ff-6411ebfbed1b" />
+
+We can try reading files, in this case /etc/passwd file
+
+<img width="1225" height="649" alt="immagine" src="https://github.com/user-attachments/assets/f74ce83e-56c3-4cae-9395-5be7171797a4" />
+
+Try index.php in /var/www/html
+
+<img width="1227" height="652" alt="immagine" src="https://github.com/user-attachments/assets/d90acfc2-d80d-4511-903c-74189e383dcc" />
+
+It uses config.php for the SQL connection, so we can try read that
+
+<img width="1225" height="651" alt="immagine" src="https://github.com/user-attachments/assets/d433e571-698a-43c2-b96d-fdb0d06a4a9f" />
+
+We got the credentials for the uhc user: uhc-11qual-global-pw, it's a global password, so we can try access from SSH with these credentials
+
+```
+$ ssh uhc@10.129.96.75
+The authenticity of host '10.129.96.75 (10.129.96.75)' can't be established.
+ED25519 key fingerprint is SHA256:hE6H4DrsHebfs+gclhz9SL77tMpy8aKR3vp8Y0NRDvY.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '10.129.96.75' (ED25519) to the list of known hosts.
+uhc@10.129.96.75's password: 
+Welcome to Ubuntu 20.04.3 LTS (GNU/Linux 5.4.0-77-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/advantage
+
+0 updates can be applied immediately.
+
+
+The list of available updates is more than a week old.
+To check for new updates run: sudo apt update
+Ubuntu comes with ABSOLUTELY NO WARRANTY, to the extent permitted by
+applicable law.
+
+
+Last login: Mon Nov  8 21:19:42 2021 from 10.10.14.8
+uhc@union:~$
+```
+And we are in
+
+```
+uhc@union:~$ ls
+user.txt
+uhc@union:~$ cat user.txt
+e95bffc0122e434ad180d7ebb11d147c
+```
+
+## Privilege Escalation
