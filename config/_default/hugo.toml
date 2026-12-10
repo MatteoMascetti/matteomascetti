@@ -1,7 +1,7 @@
-baseURL = "https://matteomascetti.github.io/matteomascetti/"
-languageCode = "it"
-defaultContentLanguage = "it"
-title = "Offensive Security Portfolio"
+baseURL = "https://matteomascetti.github.io/"
+languageCode = "en"
+defaultContentLanguage = "en"
+title = "Matteo Mascetti | Offensive Security Portfolio"
 theme = "blowfish"
 
 [pagination]

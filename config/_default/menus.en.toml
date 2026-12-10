@@ -1,0 +1,14 @@
+[[main]]
+  name = "HTB Writeups"
+  pageRef = "writeups"
+  weight = 10
+
+[[main]]
+  name = "Tags & Techniques"
+  pageRef = "tags"
+  weight = 20
+
+[[main]]
+  name = "About & CV"
+  pageRef = "about"
+  weight = 30
